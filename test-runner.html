@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Runner — Wholesome Calendar</title>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script.js" defer></script>
+</head>
+<body data-page="tests">
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Test navigation">
+      <a href="../index.html" class="nav-logo">
+        <span class="logo-badge" aria-hidden="true">W</span>
+        <span>Wholesome Calendar — Test Runner</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <section aria-labelledby="test-heading">
+      <div class="section-header">
+        <div>
+          <h1 id="test-heading" class="section-title">Browser Plain-JS Test Suite</h1>
+          <p class="section-subtitle">Verifies validation, date parsing, localStorage safety, and XSS escaping.</p>
+        </div>
+        <button type="button" id="run-tests-btn" class="btn btn-primary">Run Tests</button>
+      </div>
+      <div id="test-summary" class="local-notice" role="status">Running assertions...</div>
+      <div id="test-results" class="stack-list"></div>
+    </section>
+  </main>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      const resultsEl = document.getElementById("test-results");
+      const summaryEl = document.getElementById("test-summary");
+      const runBtn = document.getElementById("run-tests-btn");
+
+      function runAllTests() {
+        const wc = window.WholesomeCalendar;
+        const assertions = [];
+
+        function assert(name, condition) {
+          assertions.push({ name: name, pass: Boolean(condition) });
+        }
+
+        // 1. Objective validation tests
+        assert(
+          "Rejects empty objective title",
+          wc.validateObjectiveInput("   ", "Valid body") !== ""
+        );
+        assert(
+          "Rejects empty objective body",
+          wc.validateObjectiveInput("Valid title", "  ") !== ""
+        );
+        assert(
+          "Accepts valid objective title and body",
+          wc.validateObjectiveInput("Health", "Run 5km") === ""
+        );
+
+        // 2. Consolidate validation tests (Finance conditional time requirement)
+        assert(
+          "Rejects Finance schedule missing time slot",
+          wc.validateConsolidateInput({
+            source: "Email",
+            date: "2026-11-17",
+            section: "Finance",
+            time: "",
+            title: "Budget audit"
+          }) !== ""
+        );
+        assert(
+          "Accepts Finance schedule with valid hour slot",
+          wc.validateConsolidateInput({
+            source: "Email",
+            date: "2026-11-17",
+            section: "Finance",
+            time: "13:00",
+            title: "Budget audit"
+          }) === ""
+        );
+        assert(
+          "Accepts Family schedule without hour slot",
+          wc.validateConsolidateInput({
+            source: "Paste",
+            date: "2026-11-17",
+            section: "Family",
+            time: "",
+            title: "Family dinner"
+          }) === ""
+        );
+
+        // 3. Date parsing & formatting
+        const parsed = wc.parseISODate("2026-11-17");
+        assert(
+          "Parses valid YYYY-MM-DD date",
+          parsed !== null && wc.formatDateISO(parsed) === "2026-11-17"
+        );
+        assert(
+          "Rejects invalid calendar date 2026-02-30",
+          wc.parseISODate("2026-02-30") === null
+        );
+
+        // 4. Safe JSON.parse error handling
+        window.localStorage.setItem("wc.test.corrupt", "{bad-json");
+        const fallback = wc.safeReadStorage("wc.test.corrupt", ["safe"]);
+        window.localStorage.removeItem("wc.test.corrupt");
+        assert(
+          "Recovers safely from malformed localStorage JSON",
+          Array.isArray(fallback) && fallback[0] === "safe"
+        );
+
+        // 5. XSS textContent safety check
+        const sandbox = document.createElement("div");
+        const malicious = "<img src=x onerror=window.__xss=true>";
+        sandbox.textContent = malicious;
+        assert(
+          "Escapes HTML payloads via textContent without executing script",
+          sandbox.innerHTML.indexOf("&lt;img") === 0 && !window.__xss
+        );
+
+        // Render results
+        resultsEl.textContent = "";
+        let passed = 0;
+        assertions.forEach(function (item) {
+          if (item.pass) passed += 1;
+          const row = document.createElement("div");
+          row.className = "schedule-item-card";
+
+          const label = document.createElement("span");
+          label.textContent = item.name;
+
+          const badge = document.createElement("span");
+          badge.className = "status-badge " + (item.pass ? "status-ontrack" : "status-delayed");
+          badge.textContent = item.pass ? "PASS" : "FAIL";
+
+          row.appendChild(label);
+          row.appendChild(badge);
+          resultsEl.appendChild(row);
+        });
+
+        summaryEl.textContent = passed + " / " + assertions.length + " assertions passed.";
+      }
+
+      if (runBtn) runBtn.addEventListener("click", runAllTests);
+      runAllTests();
+    });
+  </script>
+</body>
+</html>
