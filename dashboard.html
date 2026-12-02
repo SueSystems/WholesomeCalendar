@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Wholesome Calendar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge" aria-hidden="true">W</span>
+        <span>Wholesome Calendar</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="objectives.html">Objectives</a></li>
+        <li><a href="consolidate.html">Consolidate</a></li>
+        <li><a href="day.html">Day View</a></li>
+        <li><a href="planner.html">Planner</a></li>
+        <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <section aria-labelledby="dashboard-heading">
+      <div class="section-header">
+        <div>
+          <h1 id="dashboard-heading" class="section-title">Read-Only Summary Dashboard</h1>
+          <p class="section-subtitle">Consolidated view of saved objectives and approved calendar schedules in this browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="dash-objectives-heading">
+      <div class="section-header">
+        <h2 id="dash-objectives-heading" class="section-title">Saved Objectives</h2>
+        <a href="objectives.html" class="btn btn-secondary btn-sm">Manage Objectives</a>
+      </div>
+      <div id="dashboard-objectives-grid" class="objectives-grid"></div>
+    </section>
+
+    <section aria-labelledby="dash-schedules-heading">
+      <div class="section-header">
+        <h2 id="dash-schedules-heading" class="section-title">Approved Schedules</h2>
+        <a href="consolidate.html" class="btn btn-secondary btn-sm">Consolidate More</a>
+      </div>
+      <div id="dashboard-schedules-list" class="stack-list"></div>
+    </section>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <p>&copy; <span data-current-year>2026</span> Wholesome Calendar. All rights reserved.</p>
+        <p class="footer-tagline">Built for individuals striving to achieve their yearly objectives.</p>
+      </div>
+      <div class="footer-right">
+        <div class="system-health-pill" role="status">
+          <span class="system-health-label">System Health</span>
+          <span class="system-health-value">Optimal</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
