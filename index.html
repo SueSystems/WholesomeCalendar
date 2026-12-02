@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wholesome Calendar — Precision Scheduling for Wholesome Life</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="index">
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge" aria-hidden="true">W</span>
+        <span>Wholesome Calendar</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="objectives.html">Objectives</a></li>
+        <li><a href="consolidate.html">Consolidate</a></li>
+        <li><a href="day.html">Day View</a></li>
+        <li><a href="planner.html">Planner</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+      <div class="nav-anchors" aria-label="Page sections">
+        <a href="#hero-master">Overview</a>
+        <a href="#objectives">Objectives</a>
+        <a href="#calendar">Calendar</a>
+        <a href="#footer">Footer</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <section id="hero-master" class="hero-card" aria-labelledby="hero-heading">
+      <span class="hero-pill">Master Your Year</span>
+      <h1 id="hero-heading" class="hero-title">Precision Scheduling for Wholesome Life</h1>
+      <p class="hero-subtitle">All my Schedules and planners in one place.</p>
+      <a href="consolidate.html" class="btn btn-primary">Consolidate</a>
+    </section>
+
+    <section id="objectives" aria-labelledby="objectives-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="objectives-heading" class="section-title">Yearly Objectives</h2>
+          <p class="section-subtitle">Key milestones for <span data-current-year>2026</span> tracking</p>
+        </div>
+        <a href="objectives.html" class="btn btn-secondary btn-sm">Open Full Objectives</a>
+      </div>
+
+      <div class="local-notice" role="status">
+        <span class="notice-dot" aria-hidden="true"></span>
+        <span>Objectives are local to this browser only and aren't shared or permanent.</span>
+      </div>
+
+      <div id="objectives-kpi-grid" class="objectives-grid" aria-live="polite"></div>
+
+      <form id="objective-form" class="card-panel" novalidate>
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label for="obj-title">Objective Title</label>
+            <input id="obj-title" name="title" type="text" class="form-control" placeholder="e.g., Physical Peak Performance" required>
+          </div>
+          <div class="form-group">
+            <label for="obj-status">Status &amp; Progress</label>
+            <select id="obj-status" name="status" class="form-control">
+              <option value="ON TRACK|65">On Track (65%)</option>
+              <option value="DELAYED|30">Delayed (30%)</option>
+              <option value="COMPLETE|85">Complete (85%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="obj-body">Objective Description</label>
+          <textarea id="obj-body" name="body" rows="2" class="form-control" placeholder="Define your concrete yearly milestone..." required></textarea>
+        </div>
+        <p id="objective-form-error" class="form-error" role="alert" aria-live="assertive"></p>
+        <button type="submit" class="btn btn-primary">Create Objective</button>
+      </form>
+    </section>
+
+    <section id="calendar" aria-labelledby="calendar-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="calendar-heading" class="section-title"><span id="calendar-year-label">2026</span> Calendar Map</h2>
+          <p class="section-subtitle">Click any day to open the hourly schedule, or click a month header for quick inspection.</p>
+        </div>
+        <div class="calendar-controls">
+          <div class="year-switcher" role="group" aria-label="Year navigation">
+            <button type="button" id="prev-year-btn" class="btn btn-secondary btn-sm" aria-label="Previous year">&lt; Prev Year</button>
+            <button type="button" id="current-year-btn" class="btn btn-secondary btn-sm">Today</button>
+            <button type="button" id="next-year-btn" class="btn btn-secondary btn-sm" aria-label="Next year">Next Year &gt;</button>
+          </div>
+          <div class="calendar-legend" aria-label="Calendar legend">
+            <span class="legend-item"><span class="dot dot-yellow" aria-hidden="true"></span> Current Month</span>
+            <span class="legend-item"><span class="dot dot-gray" aria-hidden="true"></span> Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="calendar-months-grid" class="months-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="month-popover-dialog" class="wc-dialog" aria-labelledby="popover-month-title">
+    <div class="dialog-header">
+      <h3 id="popover-month-title" class="dialog-title">NOVEMBER 2026</h3>
+      <div class="dialog-nav-group">
+        <button type="button" id="popover-prev-month" class="btn btn-secondary btn-sm" aria-label="Previous month">&lt;</button>
+        <button type="button" id="popover-next-month" class="btn btn-secondary btn-sm" aria-label="Next month">&gt;</button>
+        <button type="button" id="popover-close-btn" class="btn btn-secondary btn-sm" aria-label="Close month preview">Close</button>
+      </div>
+    </div>
+    <div id="popover-calendar-body"></div>
+    <div class="popover-hours-strip">
+      <span>Current Hour Slot</span>
+      <span id="popover-current-hour" class="current-hour-badge">00:00</span>
+    </div>
+    <div class="popover-empty-box">
+      <span id="popover-events-status">No events</span>
+      <a href="consolidate.html" class="btn btn-primary btn-sm">+ Add Event</a>
+    </div>
+  </dialog>
+
+  <footer id="footer" class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <p>&copy; <span data-current-year>2026</span> Wholesome Calendar. All rights reserved.</p>
+        <p class="footer-tagline">Built for individuals striving to achieve their yearly objectives.</p>
+      </div>
+      <div class="footer-right">
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="objectives.html">Objectives</a>
+          <a href="consolidate.html">Consolidate</a>
+        </nav>
+        <div class="system-health-pill" role="status">
+          <span class="system-health-label">System Health</span>
+          <span class="system-health-value">Optimal</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

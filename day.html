@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day Schedule — Wholesome Calendar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="day">
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge" aria-hidden="true">W</span>
+        <span>Wholesome Calendar</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="objectives.html">Objectives</a></li>
+        <li><a href="consolidate.html">Consolidate</a></li>
+        <li><a href="day.html" aria-current="page">Day View</a></li>
+        <li><a href="planner.html">Planner</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <!-- 1. Sticky Day Nav: Notes, Diary, Previous day, Next day -->
+    <section aria-labelledby="day-title-heading">
+      <div class="sticky-day-nav">
+        <div>
+          <h1 id="day-title-heading" class="section-title">Loading Date...</h1>
+        </div>
+        <div class="day-nav-links" role="navigation" aria-label="Day navigation">
+          <a href="#day-notes-panel" class="btn btn-secondary btn-sm">Notes</a>
+          <a href="#day-diary-panel" class="btn btn-secondary btn-sm">Diary</a>
+          <a id="prev-day-link" href="day.html" class="btn btn-secondary btn-sm">&lt; Previous day</a>
+          <a id="next-day-link" href="day.html" class="btn btn-secondary btn-sm">Next day &gt;</a>
+        </div>
+      </div>
+
+      <div class="day-tools-grid">
+        <div id="day-notes-panel" class="card-panel">
+          <div class="form-group">
+            <label for="day-notes-input">Daily Notes</label>
+            <textarea id="day-notes-input" rows="3" class="form-control" placeholder="Quick reminders and action notes for this day..."></textarea>
+          </div>
+          <p id="notes-save-status" class="form-success" aria-live="polite"></p>
+        </div>
+        <div id="day-diary-panel" class="card-panel">
+          <div class="form-group">
+            <label for="day-diary-input">Daily Diary</label>
+            <textarea id="day-diary-input" rows="3" class="form-control" placeholder="Reflections and gratitude entries for this day..."></textarea>
+          </div>
+          <p id="diary-save-status" class="form-success" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Liturgical -->
+    <section id="day-liturgical" aria-labelledby="liturgical-heading">
+      <div class="section-header">
+        <h2 id="liturgical-heading" class="section-title">Liturgical</h2>
+      </div>
+      <div id="liturgical-list" class="stack-list" aria-live="polite"></div>
+    </section>
+
+    <!-- 3. Family -->
+    <section id="day-family" aria-labelledby="family-heading">
+      <div class="section-header">
+        <h2 id="family-heading" class="section-title">Family</h2>
+      </div>
+      <div id="family-list" class="stack-list" aria-live="polite"></div>
+    </section>
+
+    <!-- 4. Finance -->
+    <section id="day-finance" aria-labelledby="finance-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="finance-heading" class="section-title">Finance (24-Hour Schedule)</h2>
+          <p class="section-subtitle">Click any hourly slot (00:00–23:00) to schedule via the Planner pop-over.</p>
+        </div>
+      </div>
+      <div id="finance-hours-grid" class="hours-list"></div>
+    </section>
+  </main>
+
+  <dialog id="planner-modal-dialog" class="wc-dialog dialog-wide" aria-labelledby="planner-dialog-heading">
+    <div class="dialog-header">
+      <h3 id="planner-dialog-heading" class="dialog-title">Schedule Finance Slot</h3>
+      <button type="button" id="close-planner-dialog" class="btn btn-secondary btn-sm">Close</button>
+    </div>
+    <iframe id="planner-dialog-frame" class="planner-iframe" title="Hourly Finance Planner" src="about:blank"></iframe>
+  </dialog>
+
+  <footer id="footer" class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <p>&copy; <span data-current-year>2026</span> Wholesome Calendar. All rights reserved.</p>
+        <p class="footer-tagline">Built for individuals striving to achieve their yearly objectives.</p>
+      </div>
+      <div class="footer-right">
+        <div class="system-health-pill" role="status">
+          <span class="system-health-label">System Health</span>
+          <span class="system-health-value">Optimal</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

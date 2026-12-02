@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hourly Planner — Wholesome Calendar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="planner">
+  <header class="site-header" id="planner-top-header">
+    <nav class="nav-container" aria-label="Primary navigation">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-badge" aria-hidden="true">W</span>
+        <span>Wholesome Calendar</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="objectives.html">Objectives</a></li>
+        <li><a href="consolidate.html">Consolidate</a></li>
+        <li><a href="day.html">Day View</a></li>
+        <li><a href="planner.html" aria-current="page">Planner</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <section aria-labelledby="planner-heading">
+      <div class="section-header">
+        <div>
+          <h1 id="planner-heading" class="section-title">Hourly Slot Planner</h1>
+          <p class="section-subtitle">Schedule a Finance or daily block directly into local storage.</p>
+        </div>
+      </div>
+
+      <form id="planner-form" class="card-panel" novalidate>
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label for="planner-date">Target Date (YYYY-MM-DD)</label>
+            <input id="planner-date" name="date" type="date" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="planner-hour">Hour Slot (00:00–23:00)</label>
+            <select id="planner-hour" name="hour" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label for="planner-section">Section</label>
+            <select id="planner-section" name="section" class="form-control" required>
+              <option value="Finance">Finance</option>
+              <option value="Liturgical">Liturgical</option>
+              <option value="Family">Family</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="planner-source">Source</label>
+            <input id="planner-source" name="source" type="text" class="form-control" value="Planner Direct Entry" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="planner-title">Schedule Activity</label>
+          <input id="planner-title" name="title" type="text" class="form-control" placeholder="e.g., Portfolio allocation & expense audit" required>
+        </div>
+        <p id="planner-form-error" class="form-error" role="alert" aria-live="assertive"></p>
+        <p id="planner-form-success" class="form-success" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary">Save to Schedule</button>
+      </form>
+    </section>
+  </main>
+
+  <footer id="footer" class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <p>&copy; <span data-current-year>2026</span> Wholesome Calendar. All rights reserved.</p>
+        <p class="footer-tagline">Built for individuals striving to achieve their yearly objectives.</p>
+      </div>
+      <div class="footer-right">
+        <div class="system-health-pill" role="status">
+          <span class="system-health-label">System Health</span>
+          <span class="system-health-value">Optimal</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
