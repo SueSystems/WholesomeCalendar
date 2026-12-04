@@ -120,6 +120,8 @@
           sandbox.innerHTML.indexOf("&lt;img") === 0 && !window.__xss
         );
 
+	// 6. Test export and import end-to-end: Export a .json file, make a test change, import the backup, and confirm localStorage restores cleanly with a safety snapshot saved. Write the text code
+
         // Render results
         resultsEl.textContent = "";
         let passed = 0;
