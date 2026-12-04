@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hourly Planner — Wholesome Calendar</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="backup.css">
   <script src="script.js" defer></script>
+  <script src="backup.js" defer></script>
 </head>
 <body data-page="planner">
   <header class="site-header" id="planner-top-header">
@@ -22,8 +24,27 @@
         <li><a href="planner.html" aria-current="page">Planner</a></li>
         <li><a href="dashboard.html">Dashboard</a></li>
       </ul>
+      <div class="nav-actions"><button type="button" id="open-backup-btn" class="backup-trigger">Backup</button>
+      </div>
     </nav>
   </header>
+
+  <dialog id="backup-dialog" class="backup-dialog">
+    <h2>Local Storage Backup</h2>
+    <p id="backup-status" class="backup-status">Last backup: Never</p>
+
+    <div class="backup-actions">
+      <button type="button" id="snapshot-btn">Save Snapshot</button>
+      <button type="button" id="restore-snapshot-btn">Restore Snapshot</button>
+      <button type="button" id="export-json-btn">Export JSON</button>
+      <label class="import-label">
+        Import JSON
+        <input type="file" id="import-json-input" accept="application/json,.json" hidden>
+      </label>
+    </div>
+
+    <button type="button" id="close-backup-btn" class="close-dialog-btn">Close</button>
+  </dialog>
 
   <main class="main-content">
     <section aria-labelledby="planner-heading">

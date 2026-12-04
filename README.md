@@ -14,6 +14,9 @@ Holistic Day View: Segmented daily workspace featuring three core pillars:
 💻 Installation & Local Setup
 Because Phase 1 is built purely with static web technologies, no build tools, compilers, or package managers are required to run it.
 1. Clone the Repository
+Open your terminal or command prompt and run:
+git clone https://github.com/SueSystems/WholesomeCalendar.git 
+cd wholesome-calendar
 	Open your terminal or command prompt and run:
 	git clone https://github.com/SueSystems/WholesomeCalendar.git 
 	cd wholesome-calendar
