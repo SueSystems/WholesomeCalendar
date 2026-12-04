@@ -11,7 +11,8 @@ Segmented Day View: A unified daily dashboard divided into three distinct domain
 	Liturgical Section: Dedicated space for daily observances, liturgical seasons, and spiritual intentions.
 	Family Section: Dedicated space for household coordination, family activities, and shared responsibilities.
 	Finance Section (24-Hour Time-Blocking): An hourly grid spanning 00:00 to 23:00 (24 distinct 1-hour slots) allowing users to schedule financial actions, payment windows, and administrative tasks down to the hour.
-	
+Backup of local storage
+
 Out-of-Scope (Deferred to Future Phases)
 	Cross-device cloud synchronization.
 	User authentication.
@@ -27,7 +28,7 @@ wholesome-calendar/
 ├── index.html      
 ├── styles.css
 │   
-├── script.js/
+├── script.js
 │
 ├── docs/
 │   └── phase-1-staticMvp.md
@@ -45,3 +46,4 @@ When setting up or testing Phase 1 on any OS (Windows, macOS, Linux):
 . Verify that opening index.html displays today's accurate date in the header.
 . Test adding a new Annual Objective and confirm it renders immediately.
 . Verify all 24 hourly slots (00:00 - 23:00) appear in the Finance column and accept schedule entries.
+. Verify the backup is effective
