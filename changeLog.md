@@ -32,4 +32,6 @@ Day View (Three Pillars):
 
 	Added Finance section featuring a 24-hour scheduling grid (00:00 – 23:00) with individual hourly slots.
 
+Added Backup feature for local storage 
+
 Documentation: Created living root README.md, /docs/phase-1-staticMvp.md, and CHANGELOG.md.
