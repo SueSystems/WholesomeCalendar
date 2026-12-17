@@ -1,49 +1,98 @@
-Phase 1: Static MVP (phase-1-staticMvp)
+# Phase 1: Static MVP
 
-1. Stage Overview & Scope
-The primary goal of Phase 1 is to establish the core user interface, layout architecture, and client-side state management of WholesomeCalendar without relying on external frameworks, databases, or backend services.
-This stage validates the three-pillar daily workflow alongside annual goal-setting in a fast, zero-dependency environment.
+## Overview & Phase Goal
 
-In-Scope Features
-Current Date Initialization: On load, the JavaScript engine queries the client's Date object to render the exact current day, month, and year.
-Annual Objectives Module: Users can input, display, and manage overarching goals for the active year.
-Segmented Day View: A unified daily dashboard divided into three distinct domains:
-	Liturgical Section: Dedicated space for daily observances, liturgical seasons, and spiritual intentions.
-	Family Section: Dedicated space for household coordination, family activities, and shared responsibilities.
-	Finance Section (24-Hour Time-Blocking): An hourly grid spanning 00:00 to 23:00 (24 distinct 1-hour slots) allowing users to schedule financial actions, payment windows, and administrative tasks down to the hour.
-Backup of local storage
+Phase 1 delivers a static, client-side MVP for WholesomeCalendar using HTML5, CSS3, and Vanilla JavaScript (ES6+). It uses no frameworks or build tools and establishes the foundation for persistence, recurring schedules, cloud synchronization, and later application phases.
 
-Out-of-Scope (Deferred to Future Phases)
-	Cross-device cloud synchronization.
-	User authentication.
-	Automated external liturgical API fetching (manual entry in Phase 1).
+## Phase 1 Functional Scope
 
-2. Technical Architecture
-Tech Stack
-HTML5: Semantic structure (<header>, <main>, <section>, <article>) for accessibility and clean DOM hierarchy.
-CSS3: CSS Grid and Flexbox for responsive multi-column day layouts and the 24-hour financial timeline. Custom properties (--var) used for theming.
-JavaScript (ES6+): Modular vanilla JS handling date calculations, DOM manipulation, event listeners, and in-memory state updates.
+### Current-Date Launch
 
-wholesome-calendar/
-├── index.html      
-├── styles.css
-│   
-├── script.js
-│
-├── docs/
-│   └── phase-1-staticMvp.md
-├── CHANGELOG.md
-└── README.md
+The application opens on the user's current date, detected from the browser's date and time.
 
-Key Architectural Decisions
-24-Hour Finance Grid Generation: Rather than hardcoding 24 HTML blocks, dayView.js programmatically generates the 00:00 through 23:00 time slots on initialization to keep index.html clean and maintainable.
-Zero Build Step: Pure client-side execution ensures any developer or user on Windows, macOS, or Linux can run the MVP immediately.
+### Annual Objectives
 
+Users can create and view objectives for the current year.
 
-3. Setup & Verification Checklist
-When setting up or testing Phase 1 on any OS (Windows, macOS, Linux):
+### 3-Pillar Day View
 
-. Verify that opening index.html displays today's accurate date in the header.
-. Test adding a new Annual Objective and confirm it renders immediately.
-. Verify all 24 hourly slots (00:00 - 23:00) appear in the Finance column and accept schedule entries.
-. Verify the backup is effective
+The day view contains dedicated sections for:
+
+- **Liturgical** — spiritual readings, observances, and intentions
+- **Family** — household schedules and shared responsibilities
+- **Finance** — a 24-hour scheduling grid with hourly slots from 00:00 through 23:00
+
+### Browser Storage
+
+Phase 1 persists MVP state in `localStorage` in the browser. IndexedDB persistence is reserved for Phase 2, and cloud sync is reserved for Phase 3.
+
+## Architecture & File Responsibilities
+
+- `index.html` is the application entry point and provides the semantic page structure.
+- `styles.css` and `backup.css` provide layout, responsive styling, themes, and backup dialog presentation.
+- `script.js` handles date calculations, UI rendering, objective state, and day-view pillar behavior.
+- `backup.js` handles localStorage snapshots, restoration, JSON export, and JSON import.
+- `README.md` remains the living project guide for setup, capabilities, and roadmap.
+- `changeLog.md` records high-level features and fixes as releases are completed.
+
+The application is intentionally zero-build: the browser loads the HTML, CSS, and JavaScript directly.
+
+## Local Setup & Verification
+
+### Windows
+
+Open `index.html` directly in a browser:
+
+```powershell
+start index.html
+```
+
+Or serve it locally with Python:
+
+```bash
+python -m http.server 8000
+```
+
+### macOS
+
+Open `index.html` directly:
+
+```bash
+open index.html
+```
+
+Or serve it locally:
+
+```bash
+python3 -m http.server 8000
+```
+
+### Linux
+
+Open `index.html` directly:
+
+```bash
+xdg-open index.html
+```
+
+Or serve it locally:
+
+```bash
+python3 -m http.server 8000
+```
+
+You can also use Node.js instead of Python on any supported OS:
+
+```bash
+npx serve .
+```
+
+After starting a local server, open `http://localhost:8000` in a browser.
+
+### Verification Checklist
+
+- Confirm the application launches on the browser user's current date.
+- Add an annual objective and confirm it appears in the interface.
+- Open the day view and confirm Liturgical, Family, and Finance sections are visible.
+- Confirm the Finance view contains all 24 hourly slots from 00:00 to 23:00.
+- Add a schedule entry and confirm localStorage preserves the MVP state while the browser remains available.
